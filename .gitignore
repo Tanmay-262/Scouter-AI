@@ -1,0 +1,20 @@
+# Environment & secrets
+.env
+.env.*
+!.env.example
+
+# Confidential assessment materials (must never be committed)
+AGENTS.md
+Joveo_Talent_Agent_Assessment.pdf
+
+# Python & virtual environments
+.venv/
+venv/
+__pycache__/
+*.py[cod]
+*$py.class
+.pytest_cache/
+
+# Local API disk cache & logs
+.cache/
+*.log
