@@ -36,6 +36,7 @@ MAX_SEND_CONCURRENCY: int = 3
 CONFIDENCE_HIGH_MIN: int = 30
 CONFIDENCE_MEDIUM_MIN: int = 10
 MIN_DISCLOSED_PAY_FOR_DIRECTIONAL: int = 5  # < 5: no median/band; 5..9: directional Low confidence
+MIN_SKILL_RECOMMENDATION_COUNT: int = 3  # Recommend a skill only if cited in >= 3 postings
 SKILLS_TRUNCATED_CONFIDENCE_CAP: str = "Medium"  # 500-char snippet cap prevents High skill confidence
 
 # Heuristic thresholds for the demand-side Hiring Outlook (0-3 score; not validated benchmarks).

@@ -75,8 +75,8 @@ def fetch_postings_node(state: ScoutState) -> dict[str, Any]:
         "what_or": str(chosen_args.get("what_or") or "").strip(),
         "country": plan.country_code,
         "where": plan.location,
-        "max_days_old": max(1, min(int(chosen_args.get("max_days_old", plan.max_days_old)), 365)),
-        "target_count": max(10, min(int(chosen_args.get("target_count", plan.target_count)), MAX_TARGET_POSTINGS)),
+        "max_days_old": max(1, min(plan.max_days_old, 365)),
+        "target_count": max(10, min(plan.target_count, MAX_TARGET_POSTINGS)),
     }
 
     result = search_jobs.invoke(enforced_args)

@@ -1,10 +1,10 @@
 # Talent Market Brief: Software Engineer — Austin, TX
 
 ## Summary
-The Austin, TX market shows robust demand with 209 relevant postings out of 1077 total ads, featuring a median salary of $169050.0 across 41 disclosing postings. Top requested skills include Linux, AI, Java, and Python, though descriptions are 500-char snippets so skill counts are lower bounds.
+The Austin market shows strong demand for Software Engineers with 209 relevant postings out of an estimated 900 matching ads, and pay is disclosed in 41 of 209 postings. Because descriptions are 500-character snippets, skill counts serve as lower bounds, led by AI appearing in 23 of 209 postings, Linux in 8 of 209, and Java in 6 of 209. Compensation data shows a median salary of USD 169,050 across the 41 disclosing postings.
 
 ## Demand
-- **Matching ads reported by Adzuna:** 1077
+- **Matching ads reported by Adzuna:** 1077 (estimated ~900 relevant matches)
 - **Relevant postings analysed:** 209 (scope: Austin, TX, window: 30 days)
 - **Recency:** 100 posted in last 7 days (47.8% vs 23.3% even baseline); 209 in last 30 days
 - **Top hiring employers:** Oracle (18), Elastic (12), Oracle Corporation (9), Emerson (9), Visa (7)
@@ -14,33 +14,34 @@ The Austin, TX market shows robust demand with 209 relevant postings out of 1077
 - **Annual pay (USD):** Median USD 169,050 | Middle 50% (P25–P75): USD 142,750 – 188,000
 
 ## Skills
-_Note: Adzuna search descriptions are 500-character snippets; counts represent lower bounds ("mentioned in at least X of N postings") and skills confidence is capped at Medium._
+_Note: Adzuna search descriptions are 500-character snippets; counts represent lower bounds (true skill frequencies are likely higher) and skills confidence is capped at Medium._
+- **AI:** mentioned in at least 23 of 209 postings (11.0%)
 - **Linux:** mentioned in at least 8 of 209 postings (3.8%)
-- **AI:** mentioned in at least 7 of 209 postings (3.3%)
 - **Java:** mentioned in at least 6 of 209 postings (2.9%)
 - **Python:** mentioned in at least 6 of 209 postings (2.9%)
 - **TypeScript:** mentioned in at least 5 of 209 postings (2.4%)
 - **C++:** mentioned in at least 5 of 209 postings (2.4%)
+- **SaaS:** mentioned in at least 4 of 209 postings (1.9%)
 - **Machine Learning:** mentioned in at least 3 of 209 postings (1.4%)
 - **C/C++:** mentioned in at least 3 of 209 postings (1.4%)
-- **C#:** mentioned in at least 3 of 209 postings (1.4%)
-- **NET:** mentioned in at least 3 of 209 postings (1.4%)
+- **SDET:** mentioned in at least 3 of 209 postings (1.4%)
 
 ## Insights
-- **[High]** A total of 209 relevant postings were analysed to measure current market demand. _(209 supporting postings)_
-- **[High]** Pay is disclosed in 41 of 209 postings, showing a median salary of $169050.0 and a p75 salary of $188000.0. _(41 supporting postings)_
-- **[Medium]** Skills were extracted from 209 postings scanned using 500-char snippets, meaning skill counts represent lower bounds. _(209 supporting postings)_
+- **[High]** Demand is active with 209 postings out of an estimated 900 matching ads, including 100 posted in the last 7 days, while the top 3 employers hold 18.7% of the roles. _(209 supporting postings)_
+- **[High]** Compensation transparency is present in 41 of 209 postings, with a median salary of USD 169,050. _(41 supporting postings)_
+- **[Medium]** The most frequently cited skills in the job descriptions are AI in 23 of 209 postings, Linux in 8 of 209 postings, and Java in 6 of 209 postings. _(209 supporting postings)_
 
 ## Recommendations
 - **Suggested job title:** Software Engineer
 - **Salary band:** USD 142,750 - 188,000 / year (median USD 169,050)
-- **Top skills to lead JD with:** Linux, AI, Java, Python, TypeScript
+- **Top skills to lead JD with:** AI, Linux, Java, Python, TypeScript
 
 ## Hiring Outlook
-**Hard to fill** — Score 3/3 for Austin, TX: high volume (1077 matching ads), elevated 7-day share (47.8% vs 23.3% even baseline), broad employer competition (top 3 hold 18.7%). Note: Adzuna measures active job demand only, not candidate supply.
+**Hard to fill** — Score 3/3 for Austin, TX: high estimated volume (est. 900 relevant matches), elevated 7-day share (47.8% vs 23.3% even baseline), broad employer competition (top 3 hold 18.7%). Note: Adzuna measures active job demand only, not candidate supply.
 
 ## Run Notes
-- Clarifying Q&A — Q: What specific type of engineer are you looking for (e.g., Software Engineer, Civil Engineer, Mechanical Engineer)? | Which city or specific metro area in Texas would you like to target? -> A: Software engineer, Austin
+- Clarifying Q&A — Q: What specific type of engineer are you looking for (e.g., Software Engineer, Civil Engineer, Mechanical Engineer)? | Which city or metropolitan area in Texas would you like to focus on? -> A: Software engineer, Austin
+- Assumptions: default 30-day window and local currency (USD).
 - Search plan approved by user.
 - Fetched 250 postings (Adzuna total_count=1077, pages=5, cache_hits=5, what='Software Engineer', where='Austin, TX').
 - Cleaned postings: 250 raw -> 209 relevant (id_dupes=0, repost_dupes=32, irrelevant=9, predicted_pay_excluded=168, implausible_pay_dropped=0).

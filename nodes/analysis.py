@@ -6,7 +6,11 @@ from typing import Any
 
 from langchain_core.messages import HumanMessage, SystemMessage
 
-from config import MIN_DISCLOSED_PAY_FOR_DIRECTIONAL, SEND_BATCH_SIZE
+from config import (
+    MIN_DISCLOSED_PAY_FOR_DIRECTIONAL,
+    MIN_SKILL_RECOMMENDATION_COUNT,
+    SEND_BATCH_SIZE,
+)
 from llm import invoke_structured_with_fallback
 from prompts import ANALYSE_BATCH_SYSTEM_PROMPT, WRITE_BRIEF_SYSTEM_PROMPT
 from schemas import (
@@ -212,7 +216,12 @@ def _render_markdown(brief: MarketBrief, stats: MarketStats) -> str:
         "## Demand",
     ]
     if stats.adzuna_total_count is not None:
-        lines.append(f"- **Matching ads reported by Adzuna:** {stats.adzuna_total_count}")
+        est_part = (
+            f" (estimated ~{stats.estimated_relevant_matches} relevant matches)"
+            if stats.estimated_relevant_matches is not None
+            else ""
+        )
+        lines.append(f"- **Matching ads reported by Adzuna:** {stats.adzuna_total_count}{est_part}")
     lines.extend(
         [
             f"- **Relevant postings analysed:** {stats.relevant_postings} (scope: {stats.search_scope_location}, window: {stats.max_days_old_used} days)",
@@ -244,8 +253,8 @@ def _render_markdown(brief: MarketBrief, stats: MarketStats) -> str:
     lines.extend(["", "## Skills"])
     if stats.descriptions_may_be_truncated:
         lines.append(
-            "_Note: Adzuna search descriptions are 500-character snippets; counts represent lower bounds ("
-            '"mentioned in at least X of N postings") and skills confidence is capped at Medium._'
+            "_Note: Adzuna search descriptions are 500-character snippets; counts represent lower bounds "
+            "(true skill frequencies are likely higher) and skills confidence is capped at Medium._"
         )
     if stats.top_skills:
         for sk in stats.top_skills[:10]:
@@ -264,7 +273,7 @@ def _render_markdown(brief: MarketBrief, stats: MarketStats) -> str:
             "## Recommendations",
             f"- **Suggested job title:** {brief.recommendations.suggested_title}",
             f"- **Salary band:** {brief.recommendations.salary_band}",
-            f"- **Top skills to lead JD with:** {', '.join(brief.recommendations.lead_skills) if brief.recommendations.lead_skills else 'None verified'}",
+            f"- **Top skills to lead JD with:** {', '.join(brief.recommendations.lead_skills) if brief.recommendations.lead_skills else 'No single skill met the minimum 3-posting threshold'}",
             "",
             "## Hiring Outlook",
             f"**{brief.outlook}** — {brief.outlook_reason}",
@@ -287,8 +296,23 @@ def write_brief_node(state: ScoutState) -> dict[str, Any]:
     qa_list = state.get("clarifying_qa", [])
     notes = list(state.get("run_notes", []))
 
-    for item in qa_list:
-        notes.insert(0, f"Clarifying Q&A — Q: {' | '.join(item.questions)} -> A: {item.answer}")
+    header_notes: list[str] = []
+    if qa_list:
+        for item in qa_list:
+            header_notes.append(f"Clarifying Q&A — Q: {' | '.join(item.questions)} -> A: {item.answer}")
+    else:
+        header_notes.append("Clarification: no clarification needed (request was clear).")
+
+    if state.get("auto_approve", False):
+        header_notes.append("Plan approval: auto-approved via --auto-approve flag.")
+
+    has_assumptions = any("assumption" in n.lower() or "broadened" in n.lower() or "broadening" in n.lower() for n in notes)
+    if not has_assumptions:
+        header_notes.append(
+            f"Assumptions: default {stats.max_days_old_used}-day window and local currency ({stats.currency})."
+        )
+
+    notes = header_notes + notes
 
     allowed_nums = _allowed_number_tokens(stats)
     base_messages = [
@@ -325,7 +349,7 @@ def write_brief_node(state: ScoutState) -> dict[str, Any]:
             violations2 = _find_prose_violations(candidate2, allowed_nums)
             if violations2:
                 extra_notes.append(
-                    f"write_brief template fallback used after retry violations: {sorted(set(violations2))}."
+                    f"write_brief template fallback used after {len(violations2)} validation violation(s) on retry."
                 )
                 prose = _template_prose(stats, role)
             else:
@@ -359,7 +383,9 @@ def write_brief_node(state: ScoutState) -> dict[str, Any]:
     recommendations = BriefRecommendations(
         suggested_title=prose.suggested_job_title or role,
         salary_band=_format_salary_band(stats),
-        lead_skills=[s.skill for s in stats.top_skills[:5]],
+        lead_skills=[
+            s.skill for s in stats.top_skills if s.count >= MIN_SKILL_RECOMMENDATION_COUNT
+        ][:5],
     )
 
     all_notes = notes + extra_notes

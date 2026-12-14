@@ -57,6 +57,6 @@ STRICT NUMBER & PLACEHOLDER RULE:
 - If broadened_to_country_wide is true, state clearly in the summary that the figures reflect the country-wide market, not just the originally requested city.
 
 Output fields:
-- summary: 2 to 3 crisp sentences summarising demand, pay disclosure, and top skills using exact MarketStats numbers.
-- insight_findings: one clear sentence per entry in insight_stats, in the exact same order.
+- summary: 2 to 3 crisp sentences summarising demand (citing estimated_relevant_matches if present), pay disclosure, and top skills using exact MarketStats numbers.
+- insight_findings: one clear market finding sentence per entry in insight_stats, in the exact same order. Insights MUST be about the market (demand, recency, employer concentration, pay transparency, demanded skills) — NEVER mention internal pipeline steps (scanning, fetching, cleaning, batches, or snippets).
 - suggested_job_title: recommended requisition job title grounded in the postings."""

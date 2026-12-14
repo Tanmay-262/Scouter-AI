@@ -337,17 +337,23 @@ def _cap_confidence(tag: ConfidenceTag, max_tag: ConfidenceTag) -> ConfidenceTag
 
 def assign_confidence_tags(
     relevant_count: int,
+    estimated_relevant_matches: int | None,
+    recent_7d_count: int,
+    recent_7d_share_pct: float,
     disclosed_pay_count: int,
+    disclosed_pay_share_pct: float,
     analysed_count: int,
     top3_employer_share_pct: float,
     p25_salary: float | None,
+    median_salary: float | None,
     p75_salary: float | None,
-    top_skill_share_pct: float,
+    currency: str,
+    top_skills: list[SkillCount],
     descriptions_truncated: bool,
     has_failed_batches: bool,
 ) -> list[InsightStat]:
     """Deterministically assign High / Medium / Low confidence per market dimension."""
-    # 1. Demand & employer concentration
+    # 1. Demand, recency & employer concentration
     if relevant_count < CONFIDENCE_MEDIUM_MIN:
         demand_conf: ConfidenceTag = "Low"
     elif relevant_count >= CONFIDENCE_HIGH_MIN and top3_employer_share_pct < 70.0:
@@ -364,6 +370,7 @@ def assign_confidence_tags(
         pay_conf = "Medium"
 
     # 3. Skills (capped at Medium whenever descriptions are truncated snippets)
+    top_skill_share_pct = top_skills[0].share_pct if top_skills else 0.0
     if analysed_count < CONFIDENCE_MEDIUM_MIN:
         skills_conf: ConfidenceTag = "Low"
     elif analysed_count >= CONFIDENCE_HIGH_MIN and not has_failed_batches and top_skill_share_pct >= 20.0:
@@ -374,22 +381,37 @@ def assign_confidence_tags(
     if descriptions_truncated:
         skills_conf = _cap_confidence(skills_conf, "Medium")
 
+    est_str = f" (est. {estimated_relevant_matches} matching ads)" if estimated_relevant_matches is not None else ""
+    pay_str = (
+        f"; median {currency} {median_salary:,.0f}"
+        if median_salary is not None and disclosed_pay_count >= MIN_DISCLOSED_PAY_FOR_DIRECTIONAL
+        else "; insufficient for salary band"
+    )
+    if top_skills:
+        skill_list = ", ".join(f"{s.skill} ({s.count}/{relevant_count})" for s in top_skills[:3])
+        skill_summary = f"Most frequently cited skills: {skill_list}"
+    else:
+        skill_summary = f"No recurring technical skills identified across {relevant_count} postings"
+
     return [
         InsightStat(
             topic="Demand",
-            metric_summary=f"{relevant_count} relevant postings analysed",
+            metric_summary=(
+                f"{relevant_count} active postings{est_str}, {recent_7d_count} ({recent_7d_share_pct}%) posted in last 7 days, "
+                f"top 3 employers hold {top3_employer_share_pct}% of roles"
+            ),
             supporting_postings=relevant_count,
             confidence=demand_conf,
         ),
         InsightStat(
             topic="Compensation",
-            metric_summary=f"{disclosed_pay_count} of {relevant_count} disclose non-predicted pay",
+            metric_summary=f"{disclosed_pay_count} of {relevant_count} ({disclosed_pay_share_pct}%) disclose pay{pay_str}",
             supporting_postings=disclosed_pay_count,
             confidence=pay_conf,
         ),
         InsightStat(
             topic="Skills",
-            metric_summary=f"{analysed_count} postings scanned (500-char snippets)" if descriptions_truncated else f"{analysed_count} postings scanned",
+            metric_summary=skill_summary,
             supporting_postings=analysed_count,
             confidence=skills_conf,
         ),
@@ -398,7 +420,7 @@ def assign_confidence_tags(
 
 def compute_hiring_outlook(
     relevant_count: int,
-    adzuna_total_count: int | None,
+    estimated_relevant_matches: int | None,
     recent_7d_share_pct: float,
     max_days_old: int,
     top3_employer_share_pct: float,
@@ -412,7 +434,7 @@ def compute_hiring_outlook(
             "defaulted to Competitive. Adzuna reflects employer demand only, not candidate supply.",
         )
 
-    volume_basis = adzuna_total_count if adzuna_total_count is not None else relevant_count
+    volume_basis = estimated_relevant_matches if estimated_relevant_matches is not None else relevant_count
     even_7d_pct = min(100.0, (7.0 / max(1, max_days_old)) * 100.0)
     velocity_threshold = even_7d_pct * OUTLOOK_RECENCY_MULTIPLIER
 
@@ -421,7 +443,12 @@ def compute_hiring_outlook(
 
     if volume_basis >= OUTLOOK_HIGH_VOLUME:
         score += 1
-        signals.append(f"high volume ({volume_basis} matching ads)")
+        vol_label = (
+            f"est. {volume_basis} relevant matches"
+            if estimated_relevant_matches is not None
+            else f"{volume_basis} relevant postings"
+        )
+        signals.append(f"high estimated volume ({vol_label})")
     if recent_7d_share_pct >= velocity_threshold:
         score += 1
         signals.append(f"elevated 7-day share ({recent_7d_share_pct:.1f}% vs {even_7d_pct:.1f}% even baseline)")
@@ -509,23 +536,32 @@ def compute_market_stats(
         for sk, cnt in skill_counter.most_common(15)
     ]
 
+    estimated_relevant: int | None = None
+    if adzuna_total_count is not None and cleaning_stats.raw_count > 0:
+        estimated_relevant = round(adzuna_total_count * (relevant_count / cleaning_stats.raw_count))
+
     truncated = cleaning_stats.descriptions_truncated_count > 0
-    top_skill_share = top_skills[0].share_pct if top_skills else 0.0
     insight_stats = assign_confidence_tags(
         relevant_count=relevant_count,
+        estimated_relevant_matches=estimated_relevant,
+        recent_7d_count=recent_7d,
+        recent_7d_share_pct=recent_7d_share_pct,
         disclosed_pay_count=disclosed_count,
+        disclosed_pay_share_pct=disclosed_share_pct,
         analysed_count=analysed_count,
         top3_employer_share_pct=top3_share_pct,
         p25_salary=p25,
+        median_salary=median,
         p75_salary=p75,
-        top_skill_share_pct=top_skill_share,
+        currency=out_currency,
+        top_skills=top_skills,
         descriptions_truncated=truncated,
         has_failed_batches=bool(failed_batches),
     )
 
     outlook, outlook_reason = compute_hiring_outlook(
         relevant_count=relevant_count,
-        adzuna_total_count=adzuna_total_count,
+        estimated_relevant_matches=estimated_relevant,
         recent_7d_share_pct=recent_7d_share_pct,
         max_days_old=plan.max_days_old,
         top3_employer_share_pct=top3_share_pct,
@@ -534,6 +570,7 @@ def compute_market_stats(
 
     return MarketStats(
         adzuna_total_count=adzuna_total_count,
+        estimated_relevant_matches=estimated_relevant,
         relevant_postings=relevant_count,
         search_scope_location=scope_label,
         broadened_to_country_wide=broadened_to_country_wide or not plan.location,

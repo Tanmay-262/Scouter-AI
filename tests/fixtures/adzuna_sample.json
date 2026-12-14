@@ -1,0 +1,57 @@
+[
+  {
+    "id": "101",
+    "title": "Data Analyst",
+    "company": "Acme Corp",
+    "location": "Bangalore, Karnataka",
+    "description": "Looking for SQL, Postgres, and Python skills for analytics dashboards...",
+    "created": "2026-12-12T10:00:00Z",
+    "salary_min": 1000000,
+    "salary_max": 1400000,
+    "salary_is_predicted": 0
+  },
+  {
+    "id": "101",
+    "title": "Data Analyst",
+    "company": "Acme Corp",
+    "location": "Bangalore, Karnataka",
+    "description": "Duplicate ID posting...",
+    "created": "2026-12-12T10:00:00Z",
+    "salary_min": 1000000,
+    "salary_max": 1400000,
+    "salary_is_predicted": "0"
+  },
+  {
+    "id": "102",
+    "title": "Data Analyst",
+    "company": "Acme Corp",
+    "location": "Bangalore, Karnataka",
+    "description": "Repost with different ID...",
+    "created": "2026-12-11T10:00:00Z",
+    "salary_min": 50000,
+    "salary_max": 60000,
+    "salary_is_predicted": "1"
+  },
+  {
+    "id": "103",
+    "title": "Senior Data Analyst",
+    "company": "Beta Labs",
+    "location": "Bangalore",
+    "description": "Requires SQL, ReactJS, and JS knowledge...",
+    "created": "2026-12-10T10:00:00Z",
+    "salary_min": 80000,
+    "salary_max": 100000,
+    "salary_is_predicted": false
+  },
+  {
+    "id": "104",
+    "title": "Structural Engineer",
+    "company": "BuildCo",
+    "location": "Bangalore",
+    "description": "CAD and civil structural analysis...",
+    "created": "2026-12-10T10:00:00Z",
+    "salary_min": 900000,
+    "salary_max": 1200000,
+    "salary_is_predicted": false
+  }
+]

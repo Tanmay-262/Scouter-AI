@@ -1,23 +1,23 @@
 {
   "role": "Data Analyst",
   "location": "Bangalore",
-  "summary": "Demand for Data Analyst roles in Bangalore is active, with 61 relevant postings analysed out of 202 total listings and 23 postings published in the last 7 days. Pay data is insufficient because only 4 of 61 postings disclose salary information. The top requested skills include SQL appearing in 6 of 61 postings and Python in 3 of 61 postings, noting that skill counts are lower bounds due to 500-character snippet truncations.",
+  "summary": "The market in Bangalore shows steady demand with 62 estimated relevant matches, of which 24 were posted in the last 7 days. Pay transparency is low with only 4 of 62 postings disclosing pay, providing insufficient data for a salary band. Top demanded skills include SQL, Python, and AI, noting that descriptions are 500-char snippets so skill counts are lower bounds.",
   "demand": {
-    "adzuna_total_count": 202,
-    "relevant_postings": 61,
-    "recent_7d_count": 23,
-    "recent_30d_count": 61,
+    "adzuna_total_count": 203,
+    "relevant_postings": 62,
+    "recent_7d_count": 24,
+    "recent_30d_count": 62,
     "top_employers": [
       {
         "company": "Eurofins GSC IT DC",
         "count": 3
       },
       {
-        "company": "Smiths Detection",
+        "company": "Target",
         "count": 2
       },
       {
-        "company": "Target",
+        "company": "Smiths Detection",
         "count": 2
       },
       {
@@ -33,8 +33,8 @@
   "compensation": {
     "currency": "INR",
     "disclosed_pay_count": 4,
-    "relevant_postings": 61,
-    "disclosed_pay_share_pct": 6.6,
+    "relevant_postings": 62,
+    "disclosed_pay_share_pct": 6.5,
     "p25_salary": null,
     "median_salary": null,
     "p75_salary": null,
@@ -47,40 +47,45 @@
     {
       "skill": "SQL",
       "count": 6,
-      "share_pct": 9.8
+      "share_pct": 9.7
     },
     {
       "skill": "Python",
       "count": 3,
-      "share_pct": 4.9
+      "share_pct": 4.8
     },
     {
-      "skill": "Power BI",
-      "count": 2,
-      "share_pct": 3.3
+      "skill": "AI",
+      "count": 3,
+      "share_pct": 4.8
     },
     {
       "skill": "Spark",
       "count": 2,
-      "share_pct": 3.3
+      "share_pct": 3.2
+    },
+    {
+      "skill": "Power BI",
+      "count": 2,
+      "share_pct": 3.2
     },
     {
       "skill": "Azure",
       "count": 2,
-      "share_pct": 3.3
+      "share_pct": 3.2
     },
     {
-      "skill": "AI",
+      "skill": "Data Science",
       "count": 2,
-      "share_pct": 3.3
+      "share_pct": 3.2
     },
     {
       "skill": "Planview",
       "count": 2,
-      "share_pct": 3.3
+      "share_pct": 3.2
     },
     {
-      "skill": "Power Query",
+      "skill": "SAS",
       "count": 1,
       "share_pct": 1.6
     },
@@ -90,12 +95,7 @@
       "share_pct": 1.6
     },
     {
-      "skill": "SAS",
-      "count": 1,
-      "share_pct": 1.6
-    },
-    {
-      "skill": "Databricks",
+      "skill": "Power Query",
       "count": 1,
       "share_pct": 1.6
     },
@@ -105,55 +105,56 @@
       "share_pct": 1.6
     },
     {
-      "skill": "Data Science",
+      "skill": "Databricks",
       "count": 1,
       "share_pct": 1.6
     },
     {
-      "skill": "Artificial Intelligence",
+      "skill": "Data Modeling",
       "count": 1,
       "share_pct": 1.6
     },
     {
-      "skill": "Business Intelligence",
+      "skill": "ETL",
       "count": 1,
       "share_pct": 1.6
     }
   ],
   "insights": [
     {
-      "finding": "A total of 61 relevant postings were analysed to assess active market demand.",
+      "finding": "There are 62 active postings with 24 postings in the last 7 days, and the top 3 employers hold 11.3% of roles.",
       "confidence": "High",
-      "supporting_postings": 61
+      "supporting_postings": 62
     },
     {
-      "finding": "Only 4 of 61 postings disclose non-predicted pay, indicating insufficient salary transparency.",
+      "finding": "Only 4 of 62 postings disclose pay, which is insufficient data to determine a salary band.",
       "confidence": "Low",
       "supporting_postings": 4
     },
     {
-      "finding": "61 postings were scanned using 500-char snippets, meaning skill counts represent lower bounds.",
+      "finding": "The most frequently cited skills in the market are SQL, Python, and AI.",
       "confidence": "Medium",
-      "supporting_postings": 61
+      "supporting_postings": 62
     }
   ],
   "recommendations": {
     "suggested_title": "Data Analyst",
-    "salary_band": "Insufficient disclosed pay data (4 of 61 postings disclose non-predicted pay).",
+    "salary_band": "Insufficient disclosed pay data (4 of 62 postings disclose non-predicted pay).",
     "lead_skills": [
       "SQL",
       "Python",
-      "Power BI",
-      "Spark",
-      "Azure"
+      "AI"
     ]
   },
-  "outlook": "Hard to fill",
-  "outlook_reason": "Score 3/3 for Bangalore: high volume (202 matching ads), elevated 7-day share (37.7% vs 23.3% even baseline), broad employer competition (top 3 hold 11.5%). Note: Adzuna measures active job demand only, not candidate supply.",
+  "outlook": "Competitive",
+  "outlook_reason": "Score 2/3 for Bangalore: elevated 7-day share (38.7% vs 23.3% even baseline), broad employer competition (top 3 hold 11.3%). Note: Adzuna measures active job demand only, not candidate supply.",
   "run_notes": [
-    "Fetched 202 postings (Adzuna total_count=202, pages=5, cache_hits=5, what='Data Analyst', where='Bangalore').",
-    "Cleaned postings: 202 raw -> 61 relevant (id_dupes=0, repost_dupes=13, irrelevant=128, predicted_pay_excluded=0, implausible_pay_dropped=0).",
-    "Analysed 61 postings across 3 Send batch(es) (0 failed).",
+    "Clarification: no clarification needed (request was clear).",
+    "Plan approval: auto-approved via --auto-approve flag.",
+    "Assumptions: default 30-day window and local currency (INR).",
+    "Fetched 203 postings (Adzuna total_count=203, pages=5, cache_hits=0, what='Data Analyst', where='Bangalore').",
+    "Cleaned postings: 203 raw -> 62 relevant (id_dupes=0, repost_dupes=13, irrelevant=128, predicted_pay_excluded=0, implausible_pay_dropped=0).",
+    "Analysed 62 postings across 3 Send batch(es) (0 failed).",
     "Brief prose passed validation (no template fallback)."
   ],
   "source_credit": "The Adzuna API (https://developer.adzuna.com/)"
