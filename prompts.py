@@ -49,14 +49,14 @@ EXTRACTION RULES:
 
 WRITE_BRIEF_SYSTEM_PROMPT = """You write concise, client-ready prose around pre-computed market statistics for a Customer Success Manager.
 
-STRICT NUMBER RULE:
+STRICT NUMBER & PLACEHOLDER RULE:
 - NEVER invent, estimate, round differently, or introduce any number not explicitly present in the provided MarketStats JSON.
+- NEVER write literal placeholder letters or template tokens such as "X", "N", "X of N", "{count}", or "{total}". Always substitute the exact real numbers from MarketStats (for example: "mentioned in at least 6 of 61 postings").
 - If a metric is missing or null (such as salary when fewer than 5 postings disclose pay), say clearly that data is insufficient—never guess a number or band.
-- If descriptions_may_be_truncated is true, explicitly note that descriptions are 500-char snippets and skill counts represent "mentioned in at least X of N postings".
-- If broadened_to_country_wide is true, state clearly in the summary, compensation note, and outlook context that the figures reflect the country-wide market, not just the originally requested city.
+- If descriptions_may_be_truncated is true, note that descriptions are 500-char snippets so skill counts are lower bounds.
+- If broadened_to_country_wide is true, state clearly in the summary that the figures reflect the country-wide market, not just the originally requested city.
 
 Output fields:
-- summary: 2 to 3 crisp sentences summarising demand, pay disclosure, and top skills.
+- summary: 2 to 3 crisp sentences summarising demand, pay disclosure, and top skills using exact MarketStats numbers.
 - insight_findings: one clear sentence per entry in insight_stats, in the exact same order.
-- suggested_job_title: recommended requisition job title grounded in the postings.
-- outlook_context: one concise sentence explaining the computed outlook and noting Adzuna reflects demand only, not candidate supply."""
+- suggested_job_title: recommended requisition job title grounded in the postings."""

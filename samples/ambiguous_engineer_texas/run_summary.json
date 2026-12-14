@@ -1,0 +1,9 @@
+{
+  "id_dupes_removed": 0,
+  "repost_dupes_removed": 32,
+  "irrelevant_removed": 9,
+  "relevant_count": 209,
+  "batches_ran": 9,
+  "batches_failed": 0,
+  "template_fallback_used": false
+}

@@ -1,11 +1,12 @@
 """Parallel batch skill extraction, stat computation, and verified brief generation."""
 
+import math
 import re
 from typing import Any
 
 from langchain_core.messages import HumanMessage, SystemMessage
 
-from config import MIN_DISCLOSED_PAY_FOR_DIRECTIONAL
+from config import MIN_DISCLOSED_PAY_FOR_DIRECTIONAL, SEND_BATCH_SIZE
 from llm import invoke_structured_with_fallback
 from prompts import ANALYSE_BATCH_SYSTEM_PROMPT, WRITE_BRIEF_SYSTEM_PROMPT
 from schemas import (
@@ -72,8 +73,12 @@ def analyse_batch_node(batch_state: dict[str, Any]) -> dict[str, Any]:
 def merge_analyses_node(state: ScoutState) -> dict[str, Any]:
     """Fan-in node after Send batches; records batch completion and any partial failures."""
     results_count = len(state.get("batch_results", []))
+    clean_count = len(state.get("clean_postings", []))
+    batches_ran = math.ceil(clean_count / SEND_BATCH_SIZE) if clean_count else 0
     failures = state.get("failed_batches", [])
-    notes = [f"Analysed {results_count} postings across parallel batches."]
+    notes = [
+        f"Analysed {results_count} postings across {batches_ran} Send batch(es) ({len(failures)} failed)."
+    ]
     if failures:
         failed_total = sum(f.posting_count for f in failures)
         notes.append(
@@ -130,14 +135,24 @@ def _allowed_number_tokens(stats: MarketStats) -> set[str]:
     return allowed
 
 
-def _find_ungrounded_numbers(prose: BriefProse, allowed: set[str]) -> list[str]:
-    combined = " ".join(
-        [prose.summary, prose.suggested_job_title, prose.outlook_context, *prose.insight_findings]
-    )
+_PLACEHOLDER_PATTERNS = [
+    re.compile(r"\b[XN]\s+of\s+[XN]\b"),
+    re.compile(r"\bat\s+least\s+[XN]\b"),
+    re.compile(r"\bof\s+[XN]\s+postings\b"),
+    re.compile(r"\{[a-zA-Z_]+\}"),
+]
+
+
+def _find_prose_violations(prose: BriefProse, allowed: set[str]) -> list[str]:
+    combined = " ".join([prose.summary, prose.suggested_job_title, *prose.insight_findings])
     # Strip thousands/lakh separators before matching numeric literals.
     normalised = re.sub(r"(?<=\d),(?=\d)", "", combined)
     found = re.findall(r"\b\d+(?:\.\d+)?\b", normalised)
-    return [tok for tok in found if tok not in allowed]
+    violations = [f"ungrounded_number:{tok}" for tok in found if tok not in allowed]
+    for pat in _PLACEHOLDER_PATTERNS:
+        for match in pat.findall(combined):
+            violations.append(f"placeholder:{match}")
+    return violations
 
 
 def _format_salary_band(stats: MarketStats) -> str:
@@ -162,7 +177,6 @@ def _template_prose(stats: MarketStats, role: str) -> BriefProse:
                 f"{ins.topic}: {ins.metric_summary}." for ins in stats.insight_stats
             ],
             suggested_job_title=role,
-            outlook_context=stats.outlook_reason,
         )
 
     adzuna_part = (
@@ -185,7 +199,6 @@ def _template_prose(stats: MarketStats, role: str) -> BriefProse:
         summary=summary,
         insight_findings=findings,
         suggested_job_title=role,
-        outlook_context=stats.outlook_reason,
     )
 
 
@@ -297,27 +310,29 @@ def write_brief_node(state: ScoutState) -> dict[str, Any]:
         candidate, fb_note = invoke_structured_with_fallback(base_messages, BriefProse)
         if fb_note:
             extra_notes.append(f"write_brief: {fb_note}")
-        bad_nums = _find_ungrounded_numbers(candidate, allowed_nums)
-        if bad_nums:
+        violations = _find_prose_violations(candidate, allowed_nums)
+        if violations:
             retry_msgs = [
                 *base_messages,
                 HumanMessage(
                     content=(
-                        f"Your draft included numbers not found in MarketStats: {sorted(set(bad_nums))}. "
-                        "Rewrite using ONLY numbers present in MarketStats."
+                        f"Your draft violated validation ({sorted(set(violations))}). "
+                        "Rewrite using ONLY real numbers from MarketStats and NO placeholder letters like X or N."
                     )
                 ),
             ]
             candidate2, _ = invoke_structured_with_fallback(retry_msgs, BriefProse)
-            bad_nums2 = _find_ungrounded_numbers(candidate2, allowed_nums)
-            if bad_nums2:
+            violations2 = _find_prose_violations(candidate2, allowed_nums)
+            if violations2:
                 extra_notes.append(
-                    f"write_brief template fallback used after ungrounded numbers in retry: {sorted(set(bad_nums2))}."
+                    f"write_brief template fallback used after retry violations: {sorted(set(violations2))}."
                 )
                 prose = _template_prose(stats, role)
             else:
+                extra_notes.append("Brief prose passed validation on retry (no template fallback).")
                 prose = candidate2
         else:
+            extra_notes.append("Brief prose passed validation (no template fallback).")
             prose = candidate
     except Exception as exc:  # noqa: BLE001
         extra_notes.append(f"write_brief template fallback used ({type(exc).__name__}).")
@@ -376,7 +391,7 @@ def write_brief_node(state: ScoutState) -> dict[str, Any]:
         insights=insights,
         recommendations=recommendations,
         outlook=stats.outlook,
-        outlook_reason=f"{stats.outlook_reason} {prose.outlook_context}".strip(),
+        outlook_reason=stats.outlook_reason,
         run_notes=all_notes,
     )
 

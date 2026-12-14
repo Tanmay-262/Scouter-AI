@@ -173,9 +173,6 @@ class BriefProse(BaseModel):
         description="One concise insight sentence per InsightStat in the exact same order"
     )
     suggested_job_title: str = Field(description="Recommended job title for the requisition")
-    outlook_context: str = Field(
-        description="One concise sentence explaining the hiring outlook using only supplied facts"
-    )
 
 
 class BriefInsight(BaseModel):

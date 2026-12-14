@@ -56,6 +56,24 @@ def save_run_outputs(result: dict[str, Any], out_dir: Path) -> None:
             json.dumps(dropped_payload, indent=2), encoding="utf-8"
         )
 
+    notes = result.get("run_notes", [])
+    clean_count = len(result.get("clean_postings", []))
+    from config import SEND_BATCH_SIZE
+    import math
+
+    summary_payload = {
+        "id_dupes_removed": c_stats.id_dupes_removed if c_stats else 0,
+        "repost_dupes_removed": c_stats.repost_dupes_removed if c_stats else 0,
+        "irrelevant_removed": c_stats.irrelevant_removed if c_stats else 0,
+        "relevant_count": c_stats.relevant_count if c_stats else 0,
+        "batches_ran": math.ceil(clean_count / SEND_BATCH_SIZE) if clean_count else 0,
+        "batches_failed": len(result.get("failed_batches", [])),
+        "template_fallback_used": any("template fallback used" in n for n in notes),
+    }
+    (out_dir / "run_summary.json").write_text(
+        json.dumps(summary_payload, indent=2), encoding="utf-8"
+    )
+
 
 def run_cli(raw_request: str, auto_approve: bool, save_dir: str | None = None) -> dict[str, Any]:
     graph = build_graph()
