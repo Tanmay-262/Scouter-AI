@@ -41,7 +41,7 @@ class SearchPlan(BaseModel):
     country_code: str = Field(description="Lowercase 2-letter Adzuna country code")
     country_supported: bool = Field(default=True)
     max_days_old: int = Field(default=30, ge=1, le=365)
-    target_count: int = Field(default=100, ge=10, le=250)
+    target_count: int = Field(default=250, ge=10, le=250)
     broadening_level: int = Field(default=0, ge=0, le=2)
 
 

@@ -3,11 +3,23 @@
 from langgraph.checkpoint.memory import MemorySaver
 from langgraph.checkpoint.serde.jsonplus import JsonPlusSerializer
 from langgraph.graph import END, START, StateGraph
+from langgraph.types import Send
 
-from config import MAX_CLARIFY_ATTEMPTS
-from nodes.fetching import fetch_postings_node
+from config import (
+    MAX_BROADEN_ATTEMPTS,
+    MAX_CLARIFY_ATTEMPTS,
+    MIN_RELEVANT_POSTINGS,
+    SEND_BATCH_SIZE,
+)
+from nodes.analysis import (
+    analyse_batch_node,
+    compute_stats_node,
+    merge_analyses_node,
+    write_brief_node,
+)
+from nodes.fetching import clean_postings_node, fetch_postings_node
 from nodes.intake import ask_user_node, check_clarity_node, intake_node
-from nodes.planning import approve_plan_node, plan_search_node
+from nodes.planning import approve_plan_node, broaden_search_node, plan_search_node
 from state import ScoutState
 
 ALLOWED_SCHEMA_MODULES = [
@@ -50,6 +62,32 @@ def route_after_plan(state: ScoutState) -> str:
     return "approve_plan"
 
 
+def route_after_cleaning(state: ScoutState) -> str | list[Send]:
+    """Broaden if too few relevant postings (max 2 retries), else fan out batches via Send."""
+    clean = state.get("clean_postings", [])
+    plan = state.get("search_plan")
+    broaden_attempts = state.get("broaden_attempts", 0)
+
+    if (
+        len(clean) < MIN_RELEVANT_POSTINGS
+        and broaden_attempts < MAX_BROADEN_ATTEMPTS
+        and plan is not None
+        and plan.country_supported
+    ):
+        return "broaden_search"
+
+    if not clean:
+        return "compute_stats"
+
+    sends: list[Send] = []
+    for batch_idx, start in enumerate(range(0, len(clean), SEND_BATCH_SIZE)):
+        batch_slice = clean[start : start + SEND_BATCH_SIZE]
+        sends.append(
+            Send("analyse_batch", {"batch_index": batch_idx, "postings": batch_slice})
+        )
+    return sends
+
+
 def build_graph(checkpointer=None):
     """Compile the Talent Market Scout StateGraph."""
     builder = StateGraph(ScoutState)
@@ -60,6 +98,12 @@ def build_graph(checkpointer=None):
     builder.add_node("plan_search", plan_search_node)
     builder.add_node("approve_plan", approve_plan_node)
     builder.add_node("fetch_postings", fetch_postings_node)
+    builder.add_node("clean_postings", clean_postings_node)
+    builder.add_node("broaden_search", broaden_search_node)
+    builder.add_node("analyse_batch", analyse_batch_node)
+    builder.add_node("merge_analyses", merge_analyses_node)
+    builder.add_node("compute_stats", compute_stats_node)
+    builder.add_node("write_brief", write_brief_node)
 
     builder.add_edge(START, "intake")
     builder.add_edge("intake", "check_clarity")
@@ -76,7 +120,17 @@ def build_graph(checkpointer=None):
         {"approve_plan": "approve_plan", "fetch_postings": "fetch_postings"},
     )
     builder.add_edge("approve_plan", "fetch_postings")
-    builder.add_edge("fetch_postings", END)
+    builder.add_edge("fetch_postings", "clean_postings")
+    builder.add_conditional_edges(
+        "clean_postings",
+        route_after_cleaning,
+        ["broaden_search", "analyse_batch", "compute_stats"],
+    )
+    builder.add_edge("broaden_search", "fetch_postings")
+    builder.add_edge("analyse_batch", "merge_analyses")
+    builder.add_edge("merge_analyses", "compute_stats")
+    builder.add_edge("compute_stats", "write_brief")
+    builder.add_edge("write_brief", END)
 
     return builder.compile(checkpointer=checkpointer or default_checkpointer())
 

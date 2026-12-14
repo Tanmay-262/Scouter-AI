@@ -5,7 +5,10 @@ from typing import Any
 from langchain_core.messages import HumanMessage, SystemMessage
 from langgraph.types import interrupt
 
+from pydantic import BaseModel, Field
+
 from config import (
+    BROADEN_MAX_DAYS_OLD,
     DEFAULT_MAX_DAYS_OLD,
     DEFAULT_TARGET_POSTINGS,
     MAX_CLARIFY_ATTEMPTS,
@@ -16,6 +19,10 @@ from llm import invoke_structured_with_fallback
 from prompts import PLAN_SEARCH_SYSTEM_PROMPT
 from schemas import SearchPlan
 from state import ScoutState
+
+
+class _TitleVariantsUpdate(BaseModel):
+    additional_variants: list[str] = Field(default_factory=list, max_length=3)
 
 
 def validate_plan_edits(base_plan: SearchPlan, decision: Any) -> tuple[SearchPlan, list[str]]:
@@ -151,5 +158,77 @@ def approve_plan_node(state: ScoutState) -> dict[str, Any]:
         "search_plan": validated_plan,
         "plan_approved": True,
         "broadened_to_country_wide": validated_plan.location == "",
+        "run_notes": notes,
+    }
+
+
+def broaden_search_node(state: ScoutState) -> dict[str, Any]:
+    """Widen SearchPlan in two deterministic steps without ever changing country_code."""
+    plan = state["search_plan"]
+    attempt = state.get("broaden_attempts", 0) + 1
+    notes: list[str] = []
+
+    if attempt == 1:
+        new_days = max(plan.max_days_old, BROADEN_MAX_DAYS_OLD)
+        existing_lower = {v.lower() for v in plan.title_variants}
+        extra_variants: list[str] = []
+        try:
+            msgs = [
+                SystemMessage(
+                    content="Suggest 1 to 2 closely related job title synonyms for broadening a job search. Keep the same core specialty."
+                ),
+                HumanMessage(content=f"Current title variants: {plan.title_variants}"),
+            ]
+            parsed, _ = invoke_structured_with_fallback(msgs, _TitleVariantsUpdate)
+            extra_variants = [v.strip() for v in parsed.additional_variants if v.strip()]
+        except Exception:  # noqa: BLE001
+            pass
+
+        merged_variants = list(plan.title_variants)
+        for v in extra_variants:
+            if v.lower() not in existing_lower:
+                merged_variants.append(v)
+                existing_lower.add(v.lower())
+
+        updated = plan.model_copy(
+            update={
+                "max_days_old": new_days,
+                "title_variants": merged_variants[:5],
+                "broadening_level": 1,
+            }
+        )
+        notes.append(
+            f"Broadening attempt 1: widened max_days_old {plan.max_days_old} -> {new_days} "
+            f"and updated title_variants to {updated.title_variants} (country='{plan.country_code}' unchanged)."
+        )
+        return {
+            "search_plan": updated,
+            "broaden_attempts": attempt,
+            "run_notes": notes,
+        }
+
+    # Attempt 2: widen location (city, region -> region, or city -> country-wide).
+    new_location = ""
+    if "," in plan.location:
+        region_part = plan.location.split(",", 1)[1].strip()
+        if region_part and len(region_part) > 2:
+            new_location = region_part
+
+    country_wide = new_location == ""
+    updated = plan.model_copy(
+        update={
+            "location": new_location,
+            "broadening_level": 2,
+        }
+    )
+    scope_desc = "country-wide" if country_wide else f"'{new_location}'"
+    notes.append(
+        f"Broadening attempt 2: widened location '{plan.location}' -> {scope_desc} "
+        f"(country='{plan.country_code}' unchanged)."
+    )
+    return {
+        "search_plan": updated,
+        "broaden_attempts": attempt,
+        "broadened_to_country_wide": country_wide or state.get("broadened_to_country_wide", False),
         "run_notes": notes,
     }

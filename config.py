@@ -22,7 +22,7 @@ MAX_BROADEN_ATTEMPTS: int = 2
 
 DEFAULT_MAX_DAYS_OLD: int = 30
 BROADEN_MAX_DAYS_OLD: int = 90
-DEFAULT_TARGET_POSTINGS: int = 100
+DEFAULT_TARGET_POSTINGS: int = 250
 MAX_TARGET_POSTINGS: int = 250
 ADZUNA_MAX_RESULTS_PER_PAGE: int = 50
 
@@ -35,6 +35,8 @@ MAX_SEND_CONCURRENCY: int = 3
 # Low: < 10 supporting postings.
 CONFIDENCE_HIGH_MIN: int = 30
 CONFIDENCE_MEDIUM_MIN: int = 10
+MIN_DISCLOSED_PAY_FOR_DIRECTIONAL: int = 5  # < 5: no median/band; 5..9: directional Low confidence
+SKILLS_TRUNCATED_CONFIDENCE_CAP: str = "Medium"  # 500-char snippet cap prevents High skill confidence
 
 # Heuristic thresholds for the demand-side Hiring Outlook (0-3 score; not validated benchmarks).
 OUTLOOK_MIN_RELEVANT_POSTINGS: int = 10  # Below this, return Competitive with thin-evidence caveat

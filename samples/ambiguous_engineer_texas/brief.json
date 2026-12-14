@@ -1,0 +1,161 @@
+{
+  "role": "Software Engineer",
+  "location": "Austin, TX",
+  "summary": "Out of 1077 total matching ads in Austin, TX, 209 relevant Software Engineer postings were analysed, with 41 disclosing non-predicted pay. Top demanded skills include AI, Linux, Java, Python, and TypeScript, based on postings where descriptions may be truncated to 500-char snippets.",
+  "demand": {
+    "adzuna_total_count": 1077,
+    "relevant_postings": 209,
+    "recent_7d_count": 100,
+    "recent_30d_count": 209,
+    "top_employers": [
+      {
+        "company": "Oracle",
+        "count": 18
+      },
+      {
+        "company": "Elastic",
+        "count": 12
+      },
+      {
+        "company": "Oracle Corporation",
+        "count": 9
+      },
+      {
+        "company": "Emerson",
+        "count": 9
+      },
+      {
+        "company": "Visa",
+        "count": 7
+      }
+    ]
+  },
+  "compensation": {
+    "currency": "USD",
+    "disclosed_pay_count": 41,
+    "relevant_postings": 209,
+    "disclosed_pay_share_pct": 19.6,
+    "p25_salary": 142750.0,
+    "median_salary": 169050.0,
+    "p75_salary": 188000.0,
+    "predicted_salary_excluded": 168,
+    "implausible_salary_dropped": 0,
+    "broadened_to_country_wide": false,
+    "fx_note": null
+  },
+  "skills": [
+    {
+      "skill": "AI",
+      "count": 27,
+      "share_pct": 12.9
+    },
+    {
+      "skill": "Linux",
+      "count": 8,
+      "share_pct": 3.8
+    },
+    {
+      "skill": "Java",
+      "count": 6,
+      "share_pct": 2.9
+    },
+    {
+      "skill": "Python",
+      "count": 6,
+      "share_pct": 2.9
+    },
+    {
+      "skill": "TypeScript",
+      "count": 5,
+      "share_pct": 2.4
+    },
+    {
+      "skill": "C++",
+      "count": 5,
+      "share_pct": 2.4
+    },
+    {
+      "skill": "Search",
+      "count": 5,
+      "share_pct": 2.4
+    },
+    {
+      "skill": "Machine Learning",
+      "count": 3,
+      "share_pct": 1.4
+    },
+    {
+      "skill": "C/C++",
+      "count": 3,
+      "share_pct": 1.4
+    },
+    {
+      "skill": "SDET",
+      "count": 3,
+      "share_pct": 1.4
+    },
+    {
+      "skill": "Database",
+      "count": 3,
+      "share_pct": 1.4
+    },
+    {
+      "skill": "Full stack web development",
+      "count": 3,
+      "share_pct": 1.4
+    },
+    {
+      "skill": "C#",
+      "count": 3,
+      "share_pct": 1.4
+    },
+    {
+      "skill": "NET",
+      "count": 3,
+      "share_pct": 1.4
+    },
+    {
+      "skill": "AWS",
+      "count": 3,
+      "share_pct": 1.4
+    }
+  ],
+  "insights": [
+    {
+      "finding": "There are 209 relevant postings analysed with high confidence in the demand data.",
+      "confidence": "High",
+      "supporting_postings": 209
+    },
+    {
+      "finding": "Out of 209 postings, 41 disclose non-predicted pay to establish a reliable compensation baseline.",
+      "confidence": "High",
+      "supporting_postings": 41
+    },
+    {
+      "finding": "A total of 209 postings were scanned using 500-char snippets to extract skill mentions with medium confidence.",
+      "confidence": "Medium",
+      "supporting_postings": 209
+    }
+  ],
+  "recommendations": {
+    "suggested_title": "Software Engineer",
+    "salary_band": "USD 142,750 - 188,000 / year (median USD 169,050)",
+    "lead_skills": [
+      "AI",
+      "Linux",
+      "Java",
+      "Python",
+      "TypeScript"
+    ]
+  },
+  "outlook": "Hard to fill",
+  "outlook_reason": "Score 3/3 for Austin, TX: high volume (1077 matching ads), elevated 7-day share (47.8% vs 23.3% even baseline), broad employer competition (top 3 hold 18.7%). Note: Adzuna measures active job demand only, not candidate supply. The hiring outlook is hard to fill based on a score of 3/3 for Austin, TX, driven by high volume with 1077 matching ads, an elevated 7-day share of 47.8% versus an even baseline of 23.3%, and broad employer competition where the top 3 hold 18.7%, noting that Adzuna measures active job demand only, not candidate supply.",
+  "run_notes": [
+    "Clarifying Q&A — Q: What specific type of engineer are you looking for (e.g., Software, Mechanical, Civil)? | Which city or metro area in Texas would you like to target? -> A: Software engineer, Austin",
+    "Search plan approved by user.",
+    "Fetched 250 postings (Adzuna total_count=1077, pages=5, cache_hits=0, what='Software Engineer', where='Austin, TX').",
+    "Cleaned postings: 250 raw -> 209 relevant (id_dupes=0, repost_dupes=32, irrelevant=9, predicted_pay_excluded=168, implausible_pay_dropped=0).",
+    "Analysed 209 postings across parallel batches."
+  ],
+  "source_credit": "The Adzuna API (https://developer.adzuna.com/)"
+}

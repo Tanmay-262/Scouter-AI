@@ -1,0 +1,770 @@
+[
+  {
+    "id": "5988259882",
+    "title": "Business Analyst",
+    "company": "India\u2019s first online school",
+    "reason": "title/snippet did not match planned role variants"
+  },
+  {
+    "id": "5989549926",
+    "title": "Business Analyst",
+    "company": "Lokal App",
+    "reason": "title/snippet did not match planned role variants"
+  },
+  {
+    "id": "5989225523",
+    "title": "Business Analyst III",
+    "company": "ThermoFisher Scientific",
+    "reason": "title/snippet did not match planned role variants"
+  },
+  {
+    "id": "5997830362",
+    "title": "Business and Growth Analyst",
+    "company": "Apna",
+    "reason": "title/snippet did not match planned role variants"
+  },
+  {
+    "id": "5966625143",
+    "title": "Finance Business Analyst",
+    "company": "NetApp",
+    "reason": "title/snippet did not match planned role variants"
+  },
+  {
+    "id": "5986169743",
+    "title": "Business Analyst, Global Solutions & Risk Compliance (GSRC)",
+    "company": "ADCI - Karnataka",
+    "reason": "title/snippet did not match planned role variants"
+  },
+  {
+    "id": "5990725079",
+    "title": "Business Analyst, Global Solutions & Risk Compliance (GSRC)",
+    "company": "Amazon",
+    "reason": "title/snippet did not match planned role variants"
+  },
+  {
+    "id": "5990725336",
+    "title": "Business Analyst II, Account Integrity",
+    "company": "Amazon",
+    "reason": "title/snippet did not match planned role variants"
+  },
+  {
+    "id": "5994548701",
+    "title": "Data Engineer - OTC",
+    "company": "Bridgestone Americas",
+    "reason": "title/snippet did not match planned role variants"
+  },
+  {
+    "id": "5994826359",
+    "title": "Advanced Business Analyst I",
+    "company": "Novo Nordisk",
+    "reason": "title/snippet did not match planned role variants"
+  },
+  {
+    "id": "5996474932",
+    "title": "Data Modeller",
+    "company": "Kadel Labs",
+    "reason": "title/snippet did not match planned role variants"
+  },
+  {
+    "id": "5980745145",
+    "title": "Data Engineer",
+    "company": "VY SYSTEMS PRIVATE LIMITED",
+    "reason": "title/snippet did not match planned role variants"
+  },
+  {
+    "id": "5996267859",
+    "title": "Data Engineer - Retail Data Factory, AVP",
+    "company": "Natwest Group",
+    "reason": "title/snippet did not match planned role variants"
+  },
+  {
+    "id": "5989802897",
+    "title": "Data & Analytics Engineer - AM",
+    "company": "BSR & Co",
+    "reason": "title/snippet did not match planned role variants"
+  },
+  {
+    "id": "5998843087",
+    "title": "Lead Data Scientist",
+    "company": "Tazapay",
+    "reason": "title/snippet did not match planned role variants"
+  },
+  {
+    "id": "5980717962",
+    "title": "Data engineer",
+    "company": "Wissen Technology",
+    "reason": "title/snippet did not match planned role variants"
+  },
+  {
+    "id": "5987462458",
+    "title": "Data Analytics Lead",
+    "company": "Stanley Black and Decker",
+    "reason": "title/snippet did not match planned role variants"
+  },
+  {
+    "id": "5991347751",
+    "title": "Business Analytics Engineering, AVP",
+    "company": "Natwest Group",
+    "reason": "title/snippet did not match planned role variants"
+  },
+  {
+    "id": "6001449747",
+    "title": "Sr. Specialist, Data & AI Forward Deployed Engineer",
+    "company": "ADTM Adenza Technology de Mexico S de RL de CV",
+    "reason": "title/snippet did not match planned role variants"
+  },
+  {
+    "id": "5992088765",
+    "title": "Data Engineer - Analytics",
+    "company": "TE Connectivity",
+    "reason": "title/snippet did not match planned role variants"
+  },
+  {
+    "id": "5969230468",
+    "title": "Senior Data Engineering",
+    "company": "GEA",
+    "reason": "title/snippet did not match planned role variants"
+  },
+  {
+    "id": "5996474925",
+    "title": "Data Engineer",
+    "company": "Evnek Technologies Pvt Ltd",
+    "reason": "title/snippet did not match planned role variants"
+  },
+  {
+    "id": "5998125029",
+    "title": "DE&A - Core - Advanced Data Engineering - Data Testing",
+    "company": "Zensar Technologies",
+    "reason": "title/snippet did not match planned role variants"
+  },
+  {
+    "id": "6002221089",
+    "title": "Data Specialist III",
+    "company": "ThermoFisher Scientific",
+    "reason": "title/snippet did not match planned role variants"
+  },
+  {
+    "id": "5978623909",
+    "title": "Senior Data Scientist - R01573169",
+    "company": "Brillio",
+    "reason": "title/snippet did not match planned role variants"
+  },
+  {
+    "id": "6000607373",
+    "title": "AWS Data Engineer",
+    "company": "Infosys Limited",
+    "reason": "title/snippet did not match planned role variants"
+  },
+  {
+    "id": "5979048733",
+    "title": "Data Test Engineer",
+    "company": "Aditi Tech Consulting Private Limited",
+    "reason": "title/snippet did not match planned role variants"
+  },
+  {
+    "id": "6000792623",
+    "title": "Senior Data Scientist",
+    "company": "ADM",
+    "reason": "title/snippet did not match planned role variants"
+  },
+  {
+    "id": "5999963941",
+    "title": "Data Governance Lead - Workforce Intelligence (HR)",
+    "company": "Novo Nordisk",
+    "reason": "title/snippet did not match planned role variants"
+  },
+  {
+    "id": "5998142741",
+    "title": "Data Engineer, AVP",
+    "company": "Natwest Group",
+    "reason": "title/snippet did not match planned role variants"
+  },
+  {
+    "id": "5990729081",
+    "title": "Sr Data Engineer - Analytics",
+    "company": "TE Connectivity",
+    "reason": "title/snippet did not match planned role variants"
+  },
+  {
+    "id": "5984060006",
+    "title": "Lead Data Engineer",
+    "company": "Stagwell Global LLC",
+    "reason": "title/snippet did not match planned role variants"
+  },
+  {
+    "id": "5984919010",
+    "title": "Data Engineer",
+    "company": "Cisco",
+    "reason": "title/snippet did not match planned role variants"
+  },
+  {
+    "id": "5981921956",
+    "title": "Senior Data Engineer",
+    "company": "CAI",
+    "reason": "title/snippet did not match planned role variants"
+  },
+  {
+    "id": "5991329097",
+    "title": "Data Engineer, Analytics Engineering, AVP",
+    "company": "Natwest Group",
+    "reason": "title/snippet did not match planned role variants"
+  },
+  {
+    "id": "5974797440",
+    "title": "Sr. Business Intel Engineer, Customer Shopping and Delivery Experience",
+    "company": "Amazon",
+    "reason": "title/snippet did not match planned role variants"
+  },
+  {
+    "id": "5981945263",
+    "title": "Group Data Engineer II",
+    "company": "DP World",
+    "reason": "title/snippet did not match planned role variants"
+  },
+  {
+    "id": "5967512086",
+    "title": "Sr Data Scientist- MarTech",
+    "company": "Target",
+    "reason": "title/snippet did not match planned role variants"
+  },
+  {
+    "id": "6002219610",
+    "title": "Senior Data Engineer",
+    "company": "Danaher Corporation",
+    "reason": "title/snippet did not match planned role variants"
+  },
+  {
+    "id": "5999909269",
+    "title": "Quantexa Data Engineer, AVP",
+    "company": "Natwest Group",
+    "reason": "title/snippet did not match planned role variants"
+  },
+  {
+    "id": "5989214354",
+    "title": "Senior Engineer - Data",
+    "company": "Officeworks",
+    "reason": "title/snippet did not match planned role variants"
+  },
+  {
+    "id": "5995665882",
+    "title": "Informatica Data Quality/Data Governance Functional Consultant",
+    "company": "Cognizant",
+    "reason": "title/snippet did not match planned role variants"
+  },
+  {
+    "id": "5992568452",
+    "title": "Data Scientist",
+    "company": "eBay",
+    "reason": "title/snippet did not match planned role variants"
+  },
+  {
+    "id": "5981944934",
+    "title": "Data Engineer \u2013 Informatica Developer",
+    "company": "MM Staffing & Career Consultants",
+    "reason": "title/snippet did not match planned role variants"
+  },
+  {
+    "id": "5992563192",
+    "title": "Lead Data Engineer",
+    "company": "Valtech",
+    "reason": "title/snippet did not match planned role variants"
+  },
+  {
+    "id": "5965396428",
+    "title": "Data Engineering Consultant",
+    "company": "UnitedHealth Group",
+    "reason": "title/snippet did not match planned role variants"
+  },
+  {
+    "id": "5970521178",
+    "title": "Senior Product Analyst",
+    "company": "MiQ",
+    "reason": "title/snippet did not match planned role variants"
+  },
+  {
+    "id": "5996267281",
+    "title": "Sr Product Analyst",
+    "company": "MiQ",
+    "reason": "title/snippet did not match planned role variants"
+  },
+  {
+    "id": "5992088672",
+    "title": "AI Data Engineer II",
+    "company": "UKG",
+    "reason": "title/snippet did not match planned role variants"
+  },
+  {
+    "id": "5989790458",
+    "title": "Risk Reporting & Solutions Analyst",
+    "company": "Finastra Technology",
+    "reason": "title/snippet did not match planned role variants"
+  },
+  {
+    "id": "5991347491",
+    "title": "Data Engineer, Analytics Engineering, VP",
+    "company": "Natwest Group",
+    "reason": "title/snippet did not match planned role variants"
+  },
+  {
+    "id": "6000817528",
+    "title": "Market Analyst",
+    "company": "Veralto",
+    "reason": "title/snippet did not match planned role variants"
+  },
+  {
+    "id": "5987458621",
+    "title": "Senior Data Engineer",
+    "company": "Bayer",
+    "reason": "title/snippet did not match planned role variants"
+  },
+  {
+    "id": "6001443804",
+    "title": "Senior Product Analyst",
+    "company": "Olyv",
+    "reason": "title/snippet did not match planned role variants"
+  },
+  {
+    "id": "5998080541",
+    "title": "Product Manager \u2013 Ads Data Platform",
+    "company": "InMobi",
+    "reason": "title/snippet did not match planned role variants"
+  },
+  {
+    "id": "5972593379",
+    "title": "Master Data Management Technical Manager",
+    "company": "ADM",
+    "reason": "title/snippet did not match planned role variants"
+  },
+  {
+    "id": "5990725273",
+    "title": "Risk Analyst II, Account Integrity",
+    "company": "Amazon",
+    "reason": "title/snippet did not match planned role variants"
+  },
+  {
+    "id": "5989804829",
+    "title": "Senior Manager - Technology - Business Intelligence",
+    "company": "Mashreq Bank",
+    "reason": "title/snippet did not match planned role variants"
+  },
+  {
+    "id": "5968976431",
+    "title": "SMSTR97 - Senior Analyst",
+    "company": "Smartstream Limited",
+    "reason": "title/snippet did not match planned role variants"
+  },
+  {
+    "id": "5970566955",
+    "title": "Senior Manager Analytics",
+    "company": "Sigmoid",
+    "reason": "title/snippet did not match planned role variants"
+  },
+  {
+    "id": "5967963685",
+    "title": "Senior Analyst, Pricing Analytics",
+    "company": "Lowe's Home Centers",
+    "reason": "title/snippet did not match planned role variants"
+  },
+  {
+    "id": "6003160704",
+    "title": "Senior Product Owner (Functional) \u2013 Data & Analytics",
+    "company": "Schneider Electric",
+    "reason": "title/snippet did not match planned role variants"
+  },
+  {
+    "id": "5989798629",
+    "title": "AWS Engineer",
+    "company": "Fractal",
+    "reason": "title/snippet did not match planned role variants"
+  },
+  {
+    "id": "5974351528",
+    "title": "Manager - Reporting and Analytics",
+    "company": "Wesco",
+    "reason": "title/snippet did not match planned role variants"
+  },
+  {
+    "id": "5971863780",
+    "title": "Sr Analyst Performance & Insights",
+    "company": "Target",
+    "reason": "title/snippet did not match planned role variants"
+  },
+  {
+    "id": "5983007075",
+    "title": "System Integration Analyst (7 years Azure Logic Apps/ Oracle EBS/Fusion)",
+    "company": "atkinsrealis",
+    "reason": "title/snippet did not match planned role variants"
+  },
+  {
+    "id": "5973691871",
+    "title": "Sr Data Scientist-Pricing & Clearance",
+    "company": "Target",
+    "reason": "title/snippet did not match planned role variants"
+  },
+  {
+    "id": "5981749997",
+    "title": "Senior Data Engineer, FBA Growth Segments Intelligence",
+    "company": "ADCI - BLR 14 SEZ",
+    "reason": "title/snippet did not match planned role variants"
+  },
+  {
+    "id": "5983568755",
+    "title": "Product Owner II",
+    "company": "Allegis Global Solutions",
+    "reason": "title/snippet did not match planned role variants"
+  },
+  {
+    "id": "5969569058",
+    "title": "Product Owner II (EMEA Shift)- Technology Solutions - SIO, Bengaluru",
+    "company": "Allegis Global Solutions",
+    "reason": "title/snippet did not match planned role variants"
+  },
+  {
+    "id": "5998119922",
+    "title": "IND_Senior_Analyst BA_Digital Category Experience",
+    "company": "Lowe's Home Centers",
+    "reason": "title/snippet did not match planned role variants"
+  },
+  {
+    "id": "5990725474",
+    "title": "Senior Data Engineer, FBA Growth Segments Intelligence",
+    "company": "Amazon",
+    "reason": "title/snippet did not match planned role variants"
+  },
+  {
+    "id": "5996916287",
+    "title": "Process Analyst Human Resource Operations - EDM",
+    "company": "IBM",
+    "reason": "title/snippet did not match planned role variants"
+  },
+  {
+    "id": "5991074330",
+    "title": "Service Operations Analyst & Quote Representative",
+    "company": "HP",
+    "reason": "title/snippet did not match planned role variants"
+  },
+  {
+    "id": "5970565507",
+    "title": "Manager Analytics",
+    "company": "Sigmoid",
+    "reason": "title/snippet did not match planned role variants"
+  },
+  {
+    "id": "5994267912",
+    "title": "Senior Software Engineer",
+    "company": "Ferguson",
+    "reason": "title/snippet did not match planned role variants"
+  },
+  {
+    "id": "5965868416",
+    "title": "Support Engineer III, AMC, Ad-Tech Solutions",
+    "company": "ADCI - Karnataka",
+    "reason": "title/snippet did not match planned role variants"
+  },
+  {
+    "id": "5966623095",
+    "title": "Support Engineer III, AMC, Ad-Tech Solutions",
+    "company": "Amazon",
+    "reason": "title/snippet did not match planned role variants"
+  },
+  {
+    "id": "5970266385",
+    "title": "Support Engineer, Global Solutions & Risk Compliance (GSRC)",
+    "company": "ADCI - Karnataka",
+    "reason": "title/snippet did not match planned role variants"
+  },
+  {
+    "id": "5977812162",
+    "title": "QNXT Healthcare Configuration Analyst | Integration Developer | QA",
+    "company": "ascendion",
+    "reason": "title/snippet did not match planned role variants"
+  },
+  {
+    "id": "5999632139",
+    "title": "Sr PMT - AI Tools, International Seller Services",
+    "company": "ASSPL - Karnataka",
+    "reason": "title/snippet did not match planned role variants"
+  },
+  {
+    "id": "6002068587",
+    "title": "IT Delivery",
+    "company": "Infosys Limited",
+    "reason": "title/snippet did not match planned role variants"
+  },
+  {
+    "id": "5970565443",
+    "title": "Software Developer with ETL and AWS",
+    "company": "Bristlecone",
+    "reason": "title/snippet did not match planned role variants"
+  },
+  {
+    "id": "5998138358",
+    "title": "AML/KYC Management Information (MI) & Reporting - Senior Associate",
+    "company": "State Street",
+    "reason": "title/snippet did not match planned role variants"
+  },
+  {
+    "id": "5969966580",
+    "title": "Support Engineer, Merchant Support, Amazon Supply Chain Services",
+    "company": "Amazon",
+    "reason": "title/snippet did not match planned role variants"
+  },
+  {
+    "id": "5996916470",
+    "title": "Azure, databricks, Pyspark, Python",
+    "company": "Infosys Limited",
+    "reason": "title/snippet did not match planned role variants"
+  },
+  {
+    "id": "5978645684",
+    "title": "Product Owner - R01574147",
+    "company": "Brillio",
+    "reason": "title/snippet did not match planned role variants"
+  },
+  {
+    "id": "5976089566",
+    "title": "Senior Technical Product Manager",
+    "company": "Sense",
+    "reason": "title/snippet did not match planned role variants"
+  },
+  {
+    "id": "5991347456",
+    "title": "Consultant - Environmental",
+    "company": "WSP",
+    "reason": "title/snippet did not match planned role variants"
+  },
+  {
+    "id": "6003160571",
+    "title": "Senior/Lead, Software engineer- AI",
+    "company": "Schneider Electric",
+    "reason": "title/snippet did not match planned role variants"
+  },
+  {
+    "id": "5971227393",
+    "title": "Support Engineer, Global Solutions & Risk Compliance (GSRC)",
+    "company": "Amazon",
+    "reason": "title/snippet did not match planned role variants"
+  },
+  {
+    "id": "5999938052",
+    "title": "Senior Finance Operations Specialist",
+    "company": "CSC",
+    "reason": "title/snippet did not match planned role variants"
+  },
+  {
+    "id": "6002218516",
+    "title": "Sr PMT - AI Tools, International Seller Services",
+    "company": "Amazon",
+    "reason": "title/snippet did not match planned role variants"
+  },
+  {
+    "id": "5998965560",
+    "title": "Denodo Sr Developer",
+    "company": "People Prime Worldwide Private Limited",
+    "reason": "title/snippet did not match planned role variants"
+  },
+  {
+    "id": "5995403659",
+    "title": "SAP IBP Consultant",
+    "company": "Zorba Consulting India",
+    "reason": "title/snippet did not match planned role variants"
+  },
+  {
+    "id": "5997131709",
+    "title": "Sr. Designer",
+    "company": "Cognizant",
+    "reason": "title/snippet did not match planned role variants"
+  },
+  {
+    "id": "5988184106",
+    "title": "Senior Manager FP&A",
+    "company": "Tazapay",
+    "reason": "title/snippet did not match planned role variants"
+  },
+  {
+    "id": "5980688134",
+    "title": "JR-214790 QA Automation Engineer Middle",
+    "company": "Customertimes",
+    "reason": "title/snippet did not match planned role variants"
+  },
+  {
+    "id": "5969231031",
+    "title": "Senior Software Engineer",
+    "company": "MiQ",
+    "reason": "title/snippet did not match planned role variants"
+  },
+  {
+    "id": "6001451866",
+    "title": "Senior Application Solution Developer",
+    "company": "Oracle",
+    "reason": "title/snippet did not match planned role variants"
+  },
+  {
+    "id": "5992563014",
+    "title": "Principal Application Software Engineer",
+    "company": "Oracle",
+    "reason": "title/snippet did not match planned role variants"
+  },
+  {
+    "id": "5985668066",
+    "title": "Supply Chain - Advanced Analytics Advisor",
+    "company": "ExxonMobil",
+    "reason": "title/snippet did not match planned role variants"
+  },
+  {
+    "id": "5994081980",
+    "title": "Project Manager \u2013 KYC & Risk",
+    "company": "Rentomojo",
+    "reason": "title/snippet did not match planned role variants"
+  },
+  {
+    "id": "5995667797",
+    "title": "Structural Engineer",
+    "company": "Omterra",
+    "reason": "title/snippet did not match planned role variants"
+  },
+  {
+    "id": "5994294730",
+    "title": "Lead Product Manager - Sports Media Valuation Methodology",
+    "company": "The Nielsen Company",
+    "reason": "title/snippet did not match planned role variants"
+  },
+  {
+    "id": "5982726002",
+    "title": "Senior Power BI Developer (On Contract)",
+    "company": "Westernacher Consulting",
+    "reason": "title/snippet did not match planned role variants"
+  },
+  {
+    "id": "5990729497",
+    "title": "Consultant - Environmental",
+    "company": "WSP USA",
+    "reason": "title/snippet did not match planned role variants"
+  },
+  {
+    "id": "5995512914",
+    "title": "Quality Assurance",
+    "company": "Toolyt",
+    "reason": "title/snippet did not match planned role variants"
+  },
+  {
+    "id": "5974343697",
+    "title": "Full Stack Software Engineer, India",
+    "company": "Doxel",
+    "reason": "title/snippet did not match planned role variants"
+  },
+  {
+    "id": "5969969080",
+    "title": "Operational Performance Analytics",
+    "company": "ICON Clinical Research",
+    "reason": "title/snippet did not match planned role variants"
+  },
+  {
+    "id": "6002068519",
+    "title": "Group Lead Takeda",
+    "company": "ascendion",
+    "reason": "title/snippet did not match planned role variants"
+  },
+  {
+    "id": "6001450010",
+    "title": "Associate, FP&A",
+    "company": "Revantage",
+    "reason": "title/snippet did not match planned role variants"
+  },
+  {
+    "id": "5995981630",
+    "title": "Director, Analytics",
+    "company": "MongoDB",
+    "reason": "title/snippet did not match planned role variants"
+  },
+  {
+    "id": "5989814608",
+    "title": "Polling Correspondent",
+    "company": "Thomson Reuters",
+    "reason": "title/snippet did not match planned role variants"
+  },
+  {
+    "id": "5974067219",
+    "title": "Power BI Developer(12 PM \u00e2\u0080\u0093 9 PM)",
+    "company": "Cutshort Lightning",
+    "reason": "title/snippet did not match planned role variants"
+  },
+  {
+    "id": "5969969049",
+    "title": "Senior Clinical Python Programmer",
+    "company": "ICON Clinical Research",
+    "reason": "title/snippet did not match planned role variants"
+  },
+  {
+    "id": "6000798398",
+    "title": "Software Engineer - Reltio Customer Master",
+    "company": "GE HealthCare",
+    "reason": "title/snippet did not match planned role variants"
+  },
+  {
+    "id": "5966623577",
+    "title": "Senior Azure Database Administrator (Digital Engineering Solutions)",
+    "company": "CDM Smith",
+    "reason": "title/snippet did not match planned role variants"
+  },
+  {
+    "id": "5987836007",
+    "title": "Principal Information Security Architect",
+    "company": "Arctic Wolf",
+    "reason": "title/snippet did not match planned role variants"
+  },
+  {
+    "id": "5989812648",
+    "title": "Quality Engineer I INT",
+    "company": "Tyson IT solutions India",
+    "reason": "title/snippet did not match planned role variants"
+  },
+  {
+    "id": "5989800853",
+    "title": "Quality Engineer I INT",
+    "company": "Tyson Foods",
+    "reason": "title/snippet did not match planned role variants"
+  },
+  {
+    "id": "5966103668",
+    "title": "Territory Account Executive",
+    "company": "Salesforce",
+    "reason": "title/snippet did not match planned role variants"
+  },
+  {
+    "id": "5991346689",
+    "title": "Senior Engineer I- Software QA",
+    "company": "Microchip",
+    "reason": "title/snippet did not match planned role variants"
+  },
+  {
+    "id": "5965396422",
+    "title": "Databricks Architect",
+    "company": "UnitedHealth Group",
+    "reason": "title/snippet did not match planned role variants"
+  },
+  {
+    "id": "6002736586",
+    "title": "AI and Machine Learning Engineer",
+    "company": "Hewlett Packard Enterprise",
+    "reason": "title/snippet did not match planned role variants"
+  },
+  {
+    "id": "5984903578",
+    "title": "Product Manager - Platform Engineering",
+    "company": "InMobi",
+    "reason": "title/snippet did not match planned role variants"
+  },
+  {
+    "id": "5992559654",
+    "title": "AI and Machine Learning Engineering",
+    "company": "Hewlett Packard Enterprise",
+    "reason": "title/snippet did not match planned role variants"
+  },
+  {
+    "id": "5999169974",
+    "title": "Senior Manager Software Engineering",
+    "company": "Epsilon",
+    "reason": "title/snippet did not match planned role variants"
+  }
+]

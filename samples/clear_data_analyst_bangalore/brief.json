@@ -1,0 +1,159 @@
+{
+  "role": "Data Analyst",
+  "location": "Bangalore",
+  "summary": "Out of 202 total postings in Bangalore, 61 relevant postings were analyzed, with salary data disclosed in only 4 postings, making compensation data insufficient. Top skills identified include SQL, Python, and AI, noting that descriptions are 500-char snippets and skill counts represent mentioned in at least X of N postings.",
+  "demand": {
+    "adzuna_total_count": 202,
+    "relevant_postings": 61,
+    "recent_7d_count": 23,
+    "recent_30d_count": 61,
+    "top_employers": [
+      {
+        "company": "Eurofins GSC IT DC",
+        "count": 3
+      },
+      {
+        "company": "Smiths Detection",
+        "count": 2
+      },
+      {
+        "company": "Target",
+        "count": 2
+      },
+      {
+        "company": "Euromonitor",
+        "count": 2
+      },
+      {
+        "company": "JPMorganChase",
+        "count": 2
+      }
+    ]
+  },
+  "compensation": {
+    "currency": "INR",
+    "disclosed_pay_count": 4,
+    "relevant_postings": 61,
+    "disclosed_pay_share_pct": 6.6,
+    "p25_salary": null,
+    "median_salary": null,
+    "p75_salary": null,
+    "predicted_salary_excluded": 0,
+    "implausible_salary_dropped": 0,
+    "broadened_to_country_wide": false,
+    "fx_note": null
+  },
+  "skills": [
+    {
+      "skill": "SQL",
+      "count": 6,
+      "share_pct": 9.8
+    },
+    {
+      "skill": "Python",
+      "count": 3,
+      "share_pct": 4.9
+    },
+    {
+      "skill": "AI",
+      "count": 3,
+      "share_pct": 4.9
+    },
+    {
+      "skill": "Power BI",
+      "count": 2,
+      "share_pct": 3.3
+    },
+    {
+      "skill": "Spark",
+      "count": 2,
+      "share_pct": 3.3
+    },
+    {
+      "skill": "Azure",
+      "count": 2,
+      "share_pct": 3.3
+    },
+    {
+      "skill": "Data Science",
+      "count": 2,
+      "share_pct": 3.3
+    },
+    {
+      "skill": "data warehousing",
+      "count": 2,
+      "share_pct": 3.3
+    },
+    {
+      "skill": "Planview",
+      "count": 2,
+      "share_pct": 3.3
+    },
+    {
+      "skill": "DAX",
+      "count": 1,
+      "share_pct": 1.6
+    },
+    {
+      "skill": "Power Query",
+      "count": 1,
+      "share_pct": 1.6
+    },
+    {
+      "skill": "SAS",
+      "count": 1,
+      "share_pct": 1.6
+    },
+    {
+      "skill": "SAP",
+      "count": 1,
+      "share_pct": 1.6
+    },
+    {
+      "skill": "Databricks",
+      "count": 1,
+      "share_pct": 1.6
+    },
+    {
+      "skill": "Business Intelligence",
+      "count": 1,
+      "share_pct": 1.6
+    }
+  ],
+  "insights": [
+    {
+      "finding": "A total of 61 relevant postings were analysed with high confidence.",
+      "confidence": "High",
+      "supporting_postings": 61
+    },
+    {
+      "finding": "Only 4 of 61 postings disclose non-predicted pay, resulting in low confidence for compensation data.",
+      "confidence": "Low",
+      "supporting_postings": 4
+    },
+    {
+      "finding": "A total of 61 postings were scanned using 500-char snippets, yielding medium confidence for skill metrics.",
+      "confidence": "Medium",
+      "supporting_postings": 61
+    }
+  ],
+  "recommendations": {
+    "suggested_title": "Data Analyst",
+    "salary_band": "Insufficient disclosed pay data (4 of 61 postings disclose non-predicted pay).",
+    "lead_skills": [
+      "SQL",
+      "Python",
+      "AI",
+      "Power BI",
+      "Spark"
+    ]
+  },
+  "outlook": "Hard to fill",
+  "outlook_reason": "Score 3/3 for Bangalore: high volume (202 matching ads), elevated 7-day share (37.7% vs 23.3% even baseline), broad employer competition (top 3 hold 11.5%). Note: Adzuna measures active job demand only, not candidate supply. The hiring outlook is hard to fill due to high volume with 202 matching ads, elevated 7-day share of 37.7% versus 23.3% even baseline, and broad employer competition where the top 3 hold 11.5%, noting that Adzuna measures active job demand only, not candidate supply.",
+  "run_notes": [
+    "Fetched 202 postings (Adzuna total_count=202, pages=5, cache_hits=0, what='Data Analyst', where='Bangalore').",
+    "Cleaned postings: 202 raw -> 61 relevant (id_dupes=0, repost_dupes=13, irrelevant=128, predicted_pay_excluded=0, implausible_pay_dropped=0).",
+    "Analysed 61 postings across parallel batches."
+  ],
+  "source_credit": "The Adzuna API (https://developer.adzuna.com/)"
+}

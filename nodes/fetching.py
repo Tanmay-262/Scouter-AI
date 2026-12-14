@@ -9,6 +9,7 @@ from llm import get_chat_model
 from prompts import FETCH_TOOL_SYSTEM_PROMPT
 from schemas import RawPosting
 from state import ScoutState
+from stats import clean_and_normalise_postings
 from tools.adzuna import search_jobs
 
 
@@ -94,3 +95,30 @@ def fetch_postings_node(state: ScoutState) -> dict[str, Any]:
     if total_count is not None:
         update["adzuna_total_count"] = total_count
     return update
+
+
+def clean_postings_node(state: ScoutState) -> dict[str, Any]:
+    """Deduplicate, relevance-filter, and salary-normalise raw postings in Python."""
+    plan = state["search_plan"]
+    req = state.get("request")
+    target_currency = req.target_currency if req else None
+
+    cleaned, c_stats, fx_note = clean_and_normalise_postings(
+        raw_postings=state.get("raw_postings", []),
+        plan=plan,
+        target_currency=target_currency,
+    )
+    notes = [
+        f"Cleaned postings: {c_stats.raw_count} raw -> {c_stats.relevant_count} relevant "
+        f"(id_dupes={c_stats.id_dupes_removed}, repost_dupes={c_stats.repost_dupes_removed}, "
+        f"irrelevant={c_stats.irrelevant_removed}, predicted_pay_excluded={c_stats.predicted_salary_excluded}, "
+        f"implausible_pay_dropped={c_stats.implausible_salary_dropped})."
+    ]
+    if fx_note:
+        notes.append(fx_note)
+
+    return {
+        "clean_postings": cleaned,
+        "cleaning_stats": c_stats,
+        "run_notes": notes,
+    }
