@@ -10,6 +10,7 @@ from config import (
     FX_AS_OF,
     FX_PER_USD,
     MIN_DISCLOSED_PAY_FOR_DIRECTIONAL,
+    NON_SKILL_TITLES,
     OUTLOOK_COMPETITIVE_MIN_SCORE,
     OUTLOOK_HARD_TO_FILL_SCORE,
     OUTLOOK_HIGH_EMPLOYER_CONCENTRATION,
@@ -308,10 +309,14 @@ def normalise_and_validate_skills(raw_skills: list[str], posting_text: str) -> l
         if not cleaned:
             continue
         key = cleaned.lower()
+        if key in NON_SKILL_TITLES or normalise_text(key) in NON_SKILL_TITLES:
+            continue
         canonical = _ALIAS_TO_CANONICAL.get(key)
         if canonical is None:
             # Strip punctuation variants like "react.js" / "node js"
             compact = re.sub(r"[^a-z0-9+#]+", " ", key).strip()
+            if compact in NON_SKILL_TITLES:
+                continue
             canonical = _ALIAS_TO_CANONICAL.get(compact, cleaned)
 
         if canonical in seen:
@@ -369,11 +374,11 @@ def assign_confidence_tags(
     else:
         pay_conf = "Medium"
 
-    # 3. Skills (capped at Medium whenever descriptions are truncated snippets)
+    # 3. Skills (Low when top skill < 20% share; capped at Medium whenever descriptions are truncated snippets)
     top_skill_share_pct = top_skills[0].share_pct if top_skills else 0.0
-    if analysed_count < CONFIDENCE_MEDIUM_MIN:
+    if analysed_count < CONFIDENCE_MEDIUM_MIN or top_skill_share_pct < 20.0:
         skills_conf: ConfidenceTag = "Low"
-    elif analysed_count >= CONFIDENCE_HIGH_MIN and not has_failed_batches and top_skill_share_pct >= 20.0:
+    elif analysed_count >= CONFIDENCE_HIGH_MIN and not has_failed_batches:
         skills_conf = "High"
     else:
         skills_conf = "Medium"
@@ -420,6 +425,8 @@ def assign_confidence_tags(
 
 def compute_hiring_outlook(
     relevant_count: int,
+    adzuna_total_count: int | None,
+    raw_fetched_count: int,
     estimated_relevant_matches: int | None,
     recent_7d_share_pct: float,
     max_days_old: int,
@@ -444,8 +451,8 @@ def compute_hiring_outlook(
     if volume_basis >= OUTLOOK_HIGH_VOLUME:
         score += 1
         vol_label = (
-            f"est. {volume_basis} relevant matches"
-            if estimated_relevant_matches is not None
+            f"est. {volume_basis} relevant matches ({adzuna_total_count} x {relevant_count}/{raw_fetched_count})"
+            if estimated_relevant_matches is not None and adzuna_total_count is not None and raw_fetched_count > 0
             else f"{volume_basis} relevant postings"
         )
         signals.append(f"high estimated volume ({vol_label})")
@@ -561,6 +568,8 @@ def compute_market_stats(
 
     outlook, outlook_reason = compute_hiring_outlook(
         relevant_count=relevant_count,
+        adzuna_total_count=adzuna_total_count,
+        raw_fetched_count=cleaning_stats.raw_count,
         estimated_relevant_matches=estimated_relevant,
         recent_7d_share_pct=recent_7d_share_pct,
         max_days_old=plan.max_days_old,
@@ -570,6 +579,7 @@ def compute_market_stats(
 
     return MarketStats(
         adzuna_total_count=adzuna_total_count,
+        raw_fetched_count=cleaning_stats.raw_count,
         estimated_relevant_matches=estimated_relevant,
         relevant_postings=relevant_count,
         search_scope_location=scope_label,

@@ -117,7 +117,7 @@ SKILL_ALIASES: dict[str, list[str]] = {
     "Next.js": ["next.js", "nextjs"],
     "Java": ["java"],
     "Go": ["golang", "go language"],
-    "C++": ["c++", "cpp"],
+    "C++": ["c++", "cpp", "c/c++", "c / c++"],
     "C#": ["c#", "csharp", "c sharp"],
     "AWS": ["aws", "amazon web services"],
     "Azure": ["azure", "microsoft azure"],
@@ -135,4 +135,24 @@ SKILL_ALIASES: dict[str, list[str]] = {
     "ETL": ["etl", "elt", "data pipeline", "data pipelines"],
     "Statistics": ["statistics", "statistical analysis", "a/b testing", "ab testing"],
     "Machine Learning": ["machine learning", "ml"],
+}
+
+# Job titles / role labels that models occasionally emit as skills and must be dropped.
+NON_SKILL_TITLES: set[str] = {
+    "sdet",
+    "software engineer",
+    "software developer",
+    "data analyst",
+    "data scientist",
+    "data engineer",
+    "business analyst",
+    "product manager",
+    "project manager",
+    "qa engineer",
+    "devops engineer",
+    "architect",
+    "manager",
+    "director",
+    "lead",
+    "intern",
 }

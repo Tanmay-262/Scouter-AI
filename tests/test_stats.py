@@ -95,11 +95,11 @@ def test_percentiles():
 
 
 def test_skill_merging_and_text_validation():
-    text = "Experience with Postgres, JS, and ReactJS required for analytics."
-    extracted = ["postgres", "PostgreSQL", "JS", "JavaScript", "ReactJS", "Kubernetes"]
+    text = "Experience with Postgres, JS, ReactJS, and C/C++ required for SDET role."
+    extracted = ["postgres", "PostgreSQL", "JS", "JavaScript", "ReactJS", "C++", "C/C++", "SDET", "Data Analyst", "Kubernetes"]
     validated = normalise_and_validate_skills(extracted, text)
-    # Kubernetes is hallucinated (not in text) -> dropped; aliases merged & deduped
-    assert validated == ["PostgreSQL", "JavaScript", "React"]
+    # C/C++ merges into C++ (counted once), SDET/title dropped, Kubernetes hallucinated -> dropped
+    assert validated == ["PostgreSQL", "JavaScript", "React", "C++"]
 
 
 def test_pay_confidence_uses_disclosed_count_and_under_5_suppresses_band():
@@ -118,7 +118,8 @@ def test_pay_confidence_uses_disclosed_count_and_under_5_suppresses_band():
         for i in range(35)
     ]
     c_stats = CleaningStats(raw_count=35, relevant_count=35, descriptions_truncated_count=35)
-    stats = compute_market_stats(clean, c_stats, [], [], plan, 35, False)
+    batch_res = [PostingSkills(posting_id=str(i), skills=["SQL"] if i < 10 else []) for i in range(35)]
+    stats = compute_market_stats(clean, c_stats, batch_res, [], plan, 35, False)
     assert stats.disclosed_pay_count == 4
     assert stats.median_salary is None  # < 5 disclosed salaries -> no median/band
     comp_ins = next(ins for ins in stats.insight_stats if ins.topic == "Compensation")
@@ -126,7 +127,13 @@ def test_pay_confidence_uses_disclosed_count_and_under_5_suppresses_band():
     skills_ins = next(ins for ins in stats.insight_stats if ins.topic == "Skills")
     assert demand_ins.confidence == "High"
     assert comp_ins.confidence == "Low"  # based on 4 disclosed, not 35 total
-    assert skills_ins.confidence == "Medium"  # capped at Medium due to truncated snippets
+    assert skills_ins.confidence == "Medium"  # 10/35 = 28.6% (>=20%), capped at Medium due to snippets
+
+    # Top skill < 20% share -> skills confidence must be Low even with >= 30 postings
+    low_share_res = [PostingSkills(posting_id=str(i), skills=["SQL"] if i < 5 else []) for i in range(35)]
+    low_stats = compute_market_stats(clean, c_stats, low_share_res, [], plan, 35, False)
+    low_skills_ins = next(ins for ins in low_stats.insight_stats if ins.topic == "Skills")
+    assert low_skills_ins.confidence == "Low"
 
 
 def test_directional_pay_for_5_to_9_disclosed():
@@ -174,6 +181,8 @@ def test_outlook_uses_estimated_relevant_matches_and_thin_guard():
     # Thin guard: < 10 relevant postings must return Competitive, never Favourable
     label, reason = compute_hiring_outlook(
         relevant_count=6,
+        adzuna_total_count=6,
+        raw_fetched_count=6,
         estimated_relevant_matches=6,
         recent_7d_share_pct=0.0,
         max_days_old=30,

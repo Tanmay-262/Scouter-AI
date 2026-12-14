@@ -137,6 +137,7 @@ class InsightStat(BaseModel):
 
 class MarketStats(BaseModel):
     adzuna_total_count: int | None = None
+    raw_fetched_count: int = 0
     estimated_relevant_matches: int | None = None
     relevant_postings: int
     search_scope_location: str = ""

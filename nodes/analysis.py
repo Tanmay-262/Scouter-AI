@@ -216,11 +216,13 @@ def _render_markdown(brief: MarketBrief, stats: MarketStats) -> str:
         "## Demand",
     ]
     if stats.adzuna_total_count is not None:
-        est_part = (
-            f" (estimated ~{stats.estimated_relevant_matches} relevant matches)"
-            if stats.estimated_relevant_matches is not None
-            else ""
-        )
+        if stats.estimated_relevant_matches is not None and stats.raw_fetched_count > 0:
+            est_part = (
+                f" (estimated ~{stats.estimated_relevant_matches} relevant matches = "
+                f"{stats.adzuna_total_count} × {stats.relevant_postings}/{stats.raw_fetched_count})"
+            )
+        else:
+            est_part = ""
         lines.append(f"- **Matching ads reported by Adzuna:** {stats.adzuna_total_count}{est_part}")
     lines.extend(
         [

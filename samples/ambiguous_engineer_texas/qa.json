@@ -1,8 +1,8 @@
 [
   {
     "questions": [
-      "What specific type of engineer are you looking for (e.g., Software Engineer, Civil Engineer, Mechanical Engineer)?",
-      "Which city or metropolitan area in Texas would you like to focus on?"
+      "What specific type of engineer are you looking for (e.g., Software, Mechanical, Civil)?",
+      "Which city or metro area in Texas would you like to search in?"
     ],
     "answer": "Software engineer, Austin"
   }

@@ -106,7 +106,7 @@ All thresholds live in `config.py`:
 - **Confidence tags:**
   - *Demand:* `High` at `>= 30` relevant postings with top-3 employer share `< 70%`; `Medium` at `10–29` or `>= 30` with higher concentration; `Low` at `< 10`.
   - *Compensation:* Uses `disclosed_pay_count` (excluding `salary_is_predicted` and implausible outliers), never total postings. `< 5` suppresses median and band; `5–9` shows directional figures at `Low` confidence; `10–29` is `Medium`; `>= 30` with `P75/P25 <= 2.5` is `High`.
-  - *Skills:* Based on analysed postings and capped at `Medium` whenever descriptions are truncated snippets.
+  - *Skills:* `Low` when analysed postings `< 10` or when the top skill appears in `< 20%` of postings; otherwise `Medium` for `10–29` or `High` at `>= 30` with no failed batches, and capped at `Medium` whenever descriptions are truncated snippets.
   - *Skill recommendations:* Only skills appearing in at least 3 postings (`MIN_SKILL_RECOMMENDATION_COUNT = 3`) are recommended.
 - **Hiring outlook (heuristics, not validated benchmarks):**
   - If `relevant_postings < 10`, scoring is skipped and the outlook defaults to `Competitive` with a thin-evidence reason (never `Favourable` on thin data).
@@ -114,8 +114,8 @@ All thresholds live in `config.py`:
 
 ## Known Limitations
 
-- **500-character snippet truncation:** Adzuna search descriptions are truncated to 500 characters. We do not scrape external job pages, so extracted skill counts are lower bounds (reported with real counts, e.g. `"mentioned in at least 6 of 62 postings"`) and skills confidence is capped at `Medium`.
+- **500-character snippet truncation:** Adzuna search descriptions are truncated to 500 characters. In the Bangalore Data Analyst sample, `Excel` and `Tableau` did not appear in the 500-char snippets (whether they appeared later in the full postings is likely but unverified because we do not scrape external job pages). Extracted skill counts are lower bounds (reported with real counts, e.g. `"mentioned in at least 6 of 62 postings"`) and skills confidence is capped at `Medium`.
 - **Sparse pay disclosure:** In markets such as India, few postings disclose non-predicted pay (e.g. 4 of 62 in the Bangalore sample). Predicted salaries are always excluded, and bands are omitted when fewer than 5 real salaries are present.
 - **Demand-side visibility only:** Job postings show active hiring demand, not candidate supply, application rates, or offer acceptance.
-- **Adzuna licensing:** This project uses Adzuna's free developer API for evaluation; commercial use of Adzuna data requires a commercial licence from Adzuna.
+- **Adzuna licensing:** This project uses Adzuna's free developer API (14-day trial); commercial use requires an Adzuna commercial licence.
 - **In-memory checkpointer:** Uses LangGraph `MemorySaver`, so active paused threads do not survive a process restart.
