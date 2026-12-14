@@ -4,6 +4,8 @@ A human-in-the-loop LangGraph agent that turns a hiring request into an evidence
 
 All quantitative metrics (counts, medians, quartiles, disclosure share, employer concentration, skill frequencies, confidence tags, and hiring outlook) are computed deterministically in Python. The LLM handles intake parsing, clarity evaluation, tool-argument selection (with country and location locked by code), per-posting skill extraction, and narrative prose verified against computed statistics.
 
+See [WRITEUP.md](WRITEUP.md) for the short architecture and evaluation write-up.
+
 ## Graph Architecture
 
 Generated directly from `graph.build_graph().get_graph().draw_mermaid()`:
