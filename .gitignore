@@ -2,6 +2,8 @@
 .env
 .env.*
 !.env.example
+secrets.toml
+.streamlit/secrets.toml
 
 # Confidential assessment materials (must never be committed)
 AGENTS.md

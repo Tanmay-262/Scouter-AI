@@ -1,5 +1,6 @@
 """Minimal Streamlit UI for the Talent Market Scout Agent."""
 
+import os
 import uuid
 from typing import Any
 
@@ -11,7 +12,18 @@ from config import MAX_SEND_CONCURRENCY, MAX_TARGET_POSTINGS
 from graph import build_graph, default_checkpointer
 
 
+def _sync_streamlit_secrets() -> None:
+    """Copy top-level st.secrets entries into os.environ when running on Streamlit Cloud."""
+    try:
+        for key, value in st.secrets.items():
+            if isinstance(value, (str, int, float, bool)):
+                os.environ.setdefault(str(key), str(value))
+    except Exception:  # noqa: BLE001 - local runs without secrets.toml use .env
+        pass
+
+
 def _ensure_session() -> None:
+    _sync_streamlit_secrets()
     if "checkpointer" not in st.session_state:
         st.session_state.checkpointer = default_checkpointer()
     if "graph" not in st.session_state:
